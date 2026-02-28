@@ -1,0 +1,9 @@
+<!--Two-Way Data Binding-->
+<input type="text" [(ngModel)]="ServerName">
+
+<!--Property Binding without the click/ Event Binding with click-->
+<button [disabled]="ServercreationStatus" (click)="onCreateServer()">add server</button>
+
+<!--Sting Interpolation -->
+<p>{{ ServerCreation }}</p>
+<p>The server with ID {{ ServerId }} is {{ ServerStatus }}</p>

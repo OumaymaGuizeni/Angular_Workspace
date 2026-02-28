@@ -1,0 +1,5 @@
+<input type="text" [(ngModel)]="ServerName">
+<button [disabled]="ServercreationStatus" (click)="onCreateServer()">add server</button>
+<p>{{ ServerCreation }}</p>
+
+<app-server></app-server>
