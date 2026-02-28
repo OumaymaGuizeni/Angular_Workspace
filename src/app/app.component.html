@@ -1,5 +1,9 @@
-<h3>Welcome to {{ title }}!</h3>
-<hr>
-<app-servers></app-servers>
+<app-header></app-header>
+<main class="flex-shrink-0">
+    <div class="container my-5">
+        <app-list-suggestion></app-list-suggestion>
+    </div>
+</main>
+<app-footer></app-footer>
 
 <router-outlet />
