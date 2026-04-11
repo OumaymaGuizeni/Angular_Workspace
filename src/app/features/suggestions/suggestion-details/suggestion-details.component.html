@@ -1,0 +1,41 @@
+<div class="container my-5">
+    <div *ngIf="suggestion; else notFound">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+            <div class="card-body p-5">
+                <h2 class="fw-bold text-dark mb-2">{{ suggestion.title }}</h2>
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="text-primary fw-medium small text-uppercase">{{ suggestion.category }}</span>
+                    <span class="text-muted small">&bull; {{ suggestion.date | date:'dd MMM yyyy' }}</span>
+                    <span class="badge py-2 px-3 border rounded-pill" [ngClass]="getStatusClass(suggestion.status)">
+                        {{ getStatusLabel(suggestion.status) }}
+                    </span>
+                </div>
+
+                <p class="card-text text-secondary fs-6 mb-4">{{ suggestion.description }}</p>
+
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-hand-thumbs-up-fill text-primary"></i>
+                    <span class="fw-medium">{{ suggestion.nbLikes }} Likes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-outline-primary d-flex align-items-center gap-2" (click)="backToList()">
+                <i class="bi bi-arrow-left"></i>
+                Retour à la liste
+            </button>
+        </div>
+    </div>
+
+    <ng-template #notFound>
+        <div class="text-center py-5">
+            <i class="bi bi-exclamation-circle text-muted" style="font-size: 3rem;"></i>
+            <h3 class="mt-3 text-muted">Suggestion introuvable</h3>
+            <button class="btn btn-primary mt-3" (click)="backToList()">
+                <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+            </button>
+        </div>
+    </ng-template>
+</div>
