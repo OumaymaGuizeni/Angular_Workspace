@@ -22,10 +22,10 @@
         </div>
 
         <div class="mt-4">
-            <button class="btn btn-outline-primary d-flex align-items-center gap-2" (click)="backToList()">
+            <a class="btn btn-outline-primary d-flex align-items-center gap-2" routerLink="/suggestions">
                 <i class="bi bi-arrow-left"></i>
                 Retour à la liste
-            </button>
+            </a>
         </div>
     </div>
 
@@ -33,9 +33,9 @@
         <div class="text-center py-5">
             <i class="bi bi-exclamation-circle text-muted" style="font-size: 3rem;"></i>
             <h3 class="mt-3 text-muted">Suggestion introuvable</h3>
-            <button class="btn btn-primary mt-3" (click)="backToList()">
+            <a class="btn btn-primary mt-3" routerLink="/suggestions">
                 <i class="bi bi-arrow-left me-2"></i>Retour à la liste
-            </button>
+            </a>
         </div>
     </ng-template>
 </div>
