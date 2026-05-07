@@ -3,7 +3,6 @@
         <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
             <div class="card-body p-5">
                 <h2 class="fw-bold text-dark mb-2">{{ suggestion.title }}</h2>
-
                 <div class="d-flex align-items-center gap-3 mb-4">
                     <span class="text-primary fw-medium small text-uppercase">{{ suggestion.category }}</span>
                     <span class="text-muted small">&bull; {{ suggestion.date | date:'dd MMM yyyy' }}</span>
@@ -11,9 +10,7 @@
                         {{ getStatusLabel(suggestion.status) }}
                     </span>
                 </div>
-
                 <p class="card-text text-secondary fs-6 mb-4">{{ suggestion.description }}</p>
-
                 <div class="d-flex align-items-center gap-3">
                     <i class="bi bi-hand-thumbs-up-fill text-primary"></i>
                     <span class="fw-medium">{{ suggestion.nbLikes }} Likes</span>
@@ -21,11 +18,23 @@
             </div>
         </div>
 
-        <div class="mt-4">
+        <div class="mt-4 d-flex align-items-center gap-3">
+            <!-- Back button -->
             <a class="btn btn-outline-primary d-flex align-items-center gap-2" routerLink="/suggestions">
                 <i class="bi bi-arrow-left"></i>
                 Retour à la liste
             </a>
+
+            <!-- ✅ New: Delete button -->
+            <button class="btn btn-danger d-flex align-items-center gap-2" (click)="deleteSuggestion()">
+                <i class="bi bi-trash"></i>
+                Supprimer
+            </button>
+
+            <button class="btn btn-warning d-flex align-items-center gap-2" (click)="updateSuggestion()">
+                <i class="bi bi-pencil"></i>
+                Modifier
+            </button>
         </div>
     </div>
 

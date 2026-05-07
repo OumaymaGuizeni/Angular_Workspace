@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Suggestion } from '../../../models/suggestion';
-import { SuggestionService } from '../../../core/services/suggestion.service';
+import { SuggestionService } from '../../../Core/Services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-details',
@@ -19,11 +19,29 @@ export class SuggestionDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.suggestion = this.suggestionService.getSuggestion(id);
+    this.suggestionService.getSuggestionById(id).subscribe({
+      next: (data) => this.suggestion = data,
+      error: (err) => console.error('Error fetching suggestion:', err)
+    });
   }
 
   backToList(): void {
     this.router.navigate(['/suggestions']);
+  }
+
+  updateSuggestion(): void {
+    if (this.suggestion) {
+      this.router.navigate(['/suggestions/edit', this.suggestion.id]);
+    }
+  }
+
+  deleteSuggestion(): void {
+    if (this.suggestion) {
+      this.suggestionService.deleteSuggestion(this.suggestion.id).subscribe({
+        next: () => this.router.navigate(['/suggestions']),
+        error: (err) => console.error('Error deleting suggestion:', err)
+      });
+    }
   }
 
   getStatusClass(status: string): string {
