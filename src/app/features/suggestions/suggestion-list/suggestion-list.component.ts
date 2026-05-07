@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Suggestion } from '../../../models/suggestion';
-import { SuggestionService } from '../../../core/services/suggestion.service';
+import { SuggestionService } from '../../../Core/Services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-list',
@@ -19,9 +19,19 @@ export class SuggestionListComponent implements OnInit {
     private suggestionService: SuggestionService
   ) { }
 
+  // Step 5: Load suggestions from HTTP service
   ngOnInit(): void {
-    this.suggestions = this.suggestionService.getSuggestions();
-    this.filteredSuggestions = [...this.suggestions];
+    this.loadSuggestions();
+  }
+
+  loadSuggestions(): void {
+    this.suggestionService.getSuggestionsList().subscribe({
+      next: (data) => {
+        this.suggestions = data;
+        this.filteredSuggestions = [...this.suggestions];
+      },
+      error: (err) => console.error('Erreur chargement:', err)
+    });
   }
 
   onSearch(): void {
@@ -31,8 +41,12 @@ export class SuggestionListComponent implements OnInit {
     );
   }
 
+  // Step 15: Increment likes via HTTP
   onLike(suggestion: Suggestion): void {
-    suggestion.nbLikes++;
+    this.suggestionService.incrementLikes(suggestion.id).subscribe({
+      next: () => suggestion.nbLikes++,
+      error: (err) => console.error('Erreur like:', err)
+    });
   }
 
   onAddToFavorites(suggestion: Suggestion): void {
@@ -41,8 +55,12 @@ export class SuggestionListComponent implements OnInit {
     }
   }
 
-  onDetails(id: number): void {
-    this.router.navigate(['/suggestions', id]);
+  // Step 9: Delete suggestion then reload
+  onDelete(id: number): void {
+    this.suggestionService.deleteSuggestion(id).subscribe({
+      next: () => this.loadSuggestions(),
+      error: (err) => console.error('Erreur suppression:', err)
+    });
   }
 
   isRefused(status: string): boolean {
@@ -50,7 +68,7 @@ export class SuggestionListComponent implements OnInit {
   }
 
   getStatusClass(status: string): string {
-    switch (status.toLowerCase()) {
+    switch (status?.toLowerCase()) {
       case 'acceptée':
       case 'acceptee':
         return 'bg-success-subtle text-success border-success';
@@ -58,6 +76,7 @@ export class SuggestionListComponent implements OnInit {
       case 'refusee':
         return 'bg-danger-subtle text-danger border-danger';
       case 'en_attente':
+      case 'en attente':
         return 'bg-warning-subtle text-warning-emphasis border-warning';
       default:
         return 'bg-secondary-subtle text-secondary border-secondary';
@@ -65,13 +84,14 @@ export class SuggestionListComponent implements OnInit {
   }
 
   getStatusLabel(status: string): string {
-    switch (status.toLowerCase()) {
+    switch (status?.toLowerCase()) {
       case 'acceptée':
       case 'acceptee': return 'ACCEPTÉE';
       case 'refusée':
       case 'refusee': return 'REFUSÉE';
-      case 'en_attente': return 'EN ATTENTE';
-      default: return status.toUpperCase();
+      case 'en_attente':
+      case 'en attente': return 'EN ATTENTE';
+      default: return status?.toUpperCase() || '';
     }
   }
 }

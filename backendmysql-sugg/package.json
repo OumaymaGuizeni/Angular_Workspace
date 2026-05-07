@@ -1,0 +1,26 @@
+{
+  "name": "suggestions-api",
+  "version": "1.0.0",
+  "description": "API Express.js avec MySQL et architecture MVC",
+  "main": "dist/app.js",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "build": "node build.js",
+    "start": "node app.js",
+    "start:prod": "node dist/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "mysql2": "^3.6.5",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.23.4",
+    "@babel/core": "^7.23.5",
+    "@babel/preset-env": "^7.23.5",
+    "nodemon": "^3.0.2"
+  }
+}
